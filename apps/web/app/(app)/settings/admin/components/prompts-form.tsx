@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import { ArrowPathIcon, CheckIcon } from "@heroicons/react/16/solid";
 import { Button, Spinner, Textarea } from "@heroui/react";
 import { useTranslations } from "next-intl";
+
 import { ServerConfigKeys } from "@norish/config/zod/server-config";
 
 import { useAdminSettingsContext } from "../context";
+import { TextareaWithVariables } from "./textarea-with-variables";
 
 interface PromptsFormProps {
   onDirtyChange?: (isDirty: boolean) => void;
@@ -94,25 +96,53 @@ export default function PromptsForm({ onDirtyChange }: PromptsFormProps) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Textarea
+        <TextareaWithVariables
           description={t("unitConversionDescription")}
           label={t("unitConversion")}
           maxRows={10}
           minRows={4}
           placeholder={t("unitConversionPlaceholder")}
           value={unitConversion}
+          variables={[
+            {
+              value: "sourceSystem",
+              description: t("sourceSystemVariableDescription"),
+            },
+            {
+              value: "targetSystem",
+              description: t("targetSystemVariableDescription"),
+            },
+            {
+              value: "units",
+              description: t("unitsVariableDescription"),
+            },
+          ]}
           onValueChange={setUnitConversion}
         />
       </div>
 
       <div className="flex flex-col gap-2">
-        <Textarea
+        <TextareaWithVariables
           description={t("nutritionEstimationDescription")}
           label={t("nutritionEstimation")}
           maxRows={15}
           minRows={6}
           placeholder={t("nutritionEstimationPlaceholder")}
           value={nutritionEstimation}
+          variables={[
+            {
+              value: "recipeName",
+              description: t("recipeNameVariableDescription"),
+            },
+            {
+              value: "servings",
+              description: t("servingsVariableDescription"),
+            },
+            {
+              value: "ingredients",
+              description: t("ingredientsVariableDescription"),
+            },
+          ]}
           onValueChange={setNutritionEstimation}
         />
       </div>
